@@ -44,3 +44,7 @@ Then submit the generated slurm scripts with 'sbatch AltoTiberina*slurm'.
 
 A Manual to adapt the workflow to *arbitrary parameter studies*
 can be found in the README directory. It will also be useful to move the workflow to different hardware.
+
+# License
+
+Licensed under the BSD 3-Clause License, see LICENSE

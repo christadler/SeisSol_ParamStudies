@@ -29,7 +29,7 @@ class PS_Template:
         # then remove only the run directories (mesh/, asagi_file/, seissol_bin/ etc. are kept)
         for run_dir in glob.glob("../Catalogue/[0-9][0-9][0-9][0-9]"):
            shutil.rmtree(run_dir)
-        for old_script in glob.glob("../Catalogue/*.slurm"):
+        for old_script in glob.glob(f"../Catalogue/{tp_job_name}_*.slurm"):
            os.remove(old_script)
 
 

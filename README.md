@@ -44,7 +44,7 @@ cd ~/gmpe-smtk && git checkout 4f008173e89f6e4ba4450fb43e95ffdf51a7c2ba^
 export PYTHONPATH=~/gmpe-smtk:$PYTHONPATH
 ```
 See also the [GroundMotionParametersMaps Readme.md](https://github.com/SeisSol/SeisSol/tree/master/postprocessing/science/GroundMotionParametersMaps) and check
-[SeisSol Readthedocs Firewall] (https://seissol.readthedocs.io/en/latest/behind-firewall.html) for using pip and git behind SuperMUC's firewall.
+[SeisSol Readthedocs Firewall](https://seissol.readthedocs.io/en/latest/behind-firewall.html) for using pip and git behind SuperMUC's firewall.
 
 
 # Submit Slurm jobs

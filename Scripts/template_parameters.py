@@ -88,8 +88,8 @@ elif user_name == "MATHILDE":
     print("Building a slurm script for Mathilde")
     tp_slurm_account = 'ra35zih2'
     tp_slurm_email = 'firstName.lastName@org.de'
-    #  ... adapt to run in SCRATCH
-    tp_output_file_dir= '/hppfs/work/pn49ha/ra35zih2/AltoTiberina/outputs'
+    #tp_output_file_dir= '/hppfs/work/pn49ha/ra35zih2/AltoTiberina/outputs'
+    tp_output_file_dir= '/hppfs/scratch/0C/ra35zih2/AltoTiberina/outputs'
 else:
     print("No known USER")
 

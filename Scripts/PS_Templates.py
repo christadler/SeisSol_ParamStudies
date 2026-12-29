@@ -28,7 +28,9 @@ class PS_Template:
         os.makedirs("../Catalogue/", exist_ok=True)
         # then remove only the run directories (mesh/, asagi_file/, seissol_bin/ etc. are kept)
         for run_dir in glob.glob("../Catalogue/[0-9][0-9][0-9][0-9]"):
-            shutil.rmtree(run_dir)
+           shutil.rmtree(run_dir)
+        for old_script in glob.glob("../Catalogue/*.slurm"):
+           os.remove(old_script)
 
 
     def build_new_slurm_templates(self, job_list):

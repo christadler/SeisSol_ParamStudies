@@ -13,7 +13,7 @@ authors:
     given-names: Mathilde
     orcid: "https://orcid.org/0000-0001-7883-8397"
     affiliation: "Ludwig-Maximilians-Universität München"
-version: "0.8.0"
+version: "0.8.1"
 date-released: "2026-12-29"
 license: BSD-3-Clause
 doi: "10.5281/zenodo.25746301"
@@ -22,8 +22,8 @@ identifiers:
     value: "10.5281/zenodo.25758722"
     description: "Concept DOI (all versions)"
   - type: doi
-    value: "10.5281/zenodo.25758723"
-    description: "Version DOI for v0.8.0"
+    value: "0.5281/zenodo.25759303"
+    description: "Version DOI for v0.8.1"
 repository-code: "https://github.com/christadler/SeisSol_ParamStudies"
 references:
   - type: software

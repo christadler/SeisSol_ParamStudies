@@ -16,6 +16,14 @@ authors:
 version: "0.8.0"
 date-released: "2026-12-29"
 license: BSD-3-Clause
+doi: "10.5281/zenodo.25746301"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25758722"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25758723"
+    description: "Version DOI for v0.8.0"
 repository-code: "https://github.com/christadler/SeisSol_ParamStudies"
 references:
   - type: software

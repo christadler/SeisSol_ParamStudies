@@ -1,5 +1,8 @@
 # SeisSol_ParamStudies
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25758722.svg)](https://doi.org/10.5281/zenodo.25758722)
+[![License](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
+
 This is a bunch of generic scripts and templates 
 that allows you to use SeisSol (https://github.com/SeisSol/SeisSol) for parameter studies. 
 It was developed for DT-Geo (DTC-E4, Block 3) to generate 

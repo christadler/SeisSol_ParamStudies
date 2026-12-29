@@ -16,7 +16,7 @@ if missing_ids:
 # otherwise build templates for each job
 for job_id in slurm_job_list:
     print(job_id)
-    pst.build_all_templates(id=job_id)
+    pst.build_all_templates(id=job_id,job_list=slurm_job_list)
 
 pst.build_new_slurm_templates(slurm_job_list)
 

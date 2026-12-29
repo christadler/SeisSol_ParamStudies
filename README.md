@@ -18,7 +18,7 @@ The setup currently uses SuperMUC-NG (LRZ, Munich, Germany).
 Please refer to the manual or get in touch with us if you would like to use different hardware.
 Otherwise just run 
 ```bash
-python3 Scripts/main.py
+cd Scripts && python3 main.py
 ```
 to generate a 'Catalogue' directory with all input files and slurm scripts.
 

@@ -85,7 +85,7 @@ class PS_Template:
                                       tp_slurm_time= tp_slurm_time,
                                       tp_slurm_partition= tp_slurm_partition,
                                       tp_slurm_nodes= tp_slurm_nodes,
-                                      tp_output_file_dir= tp_output_file_dir)
+                                      tp_output_file_dir= tp_output_file_dir))
 
         #  PARAMETERS.PAR
         with (open(f"../Inputs/Templates/{tp_parameters}") as f):

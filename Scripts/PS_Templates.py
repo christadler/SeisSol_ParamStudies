@@ -82,7 +82,10 @@ class PS_Template:
                                       group= tp_slurm_group,
                                       account= tp_slurm_account,
                                       email= tp_slurm_email,
-                                      tp_output_file_dir= tp_output_file_dir))
+                                      tp_slurm_time= tp_slurm_time,
+                                      tp_slurm_partition= tp_slurm_partition,
+                                      tp_slurm_nodes= tp_slurm_nodes,
+                                      tp_output_file_dir= tp_output_file_dir)
 
         #  PARAMETERS.PAR
         with (open(f"../Inputs/Templates/{tp_parameters}") as f):
@@ -106,6 +109,9 @@ class PS_Template:
                                       group= tp_slurm_group,
                                       account= tp_slurm_account,
                                       email= tp_slurm_email,
+                                      tp_slurm_time= tp_slurm_time,
+                                      tp_slurm_partition= tp_slurm_partition,
+                                      tp_slurm_nodes= tp_slurm_nodes,
                                       tp_output_file_dir= tp_output_file_dir,
                                       postprocessing_cmd1= postprocessing_cmd1,
                                       postprocessing_cmd2= postprocessing_cmd2))

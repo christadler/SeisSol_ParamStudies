@@ -14,7 +14,7 @@ python -m pip install -r requirements.txt
 ```
 
 ## Run main.py
-The setup currently uses SuperMUC-NG (LRZ, Munich, Germany). 
+The setup currently uses SuperMUC-NG Phase1 (LRZ, Munich, Germany). 
 Please refer to the manual or get in touch with us if you would like to use different hardware.
 Otherwise just run 
 ```bash

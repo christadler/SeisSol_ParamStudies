@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SeisSol_ParamStudies"
+abstract: >-
+  Scripts and Jinja2 templates to set up parameter studies with SeisSol: a CSV file with parameter values is turned into one simulation run with all input files and SLURM job scripts, including postprocessing steps. Developed to generate a dynamic rupture catalogue for the Alto Tiberina fault for DT-Geo. It can be adapted to other parameter studies and HPC systems.
+type: software
+authors:
+  - family-names: Christadler
+    given-names: Iris
+    orcid: "https://orcid.org/0000-0002-9293-0306"
+    affiliation: "Ludwig-Maximilians-Universität München"
+  - family-names: Marchandon
+    given-names: Mathilde
+    orcid: "https://orcid.org/0000-0001-7883-8397"
+    affiliation: "Ludwig-Maximilians-Universität München"
+version: "0.8.0"
+date-released: "2026-12-29"
+license: BSD-3-Clause
+repository-code: "https://github.com/christadler/SeisSol_ParamStudies"
+references:
+  - type: software
+    title: "SeisSol"
+    authors:
+      - name: "SeisSol Group"
+    url: "https://github.com/SeisSol/SeisSol"
+keywords:
+  - SeisSol
+  - Parameter studies
+  - Dynamic rupture
+  - Alto Tiberina
+  - DT-Geo
+  - High-Performance Computing

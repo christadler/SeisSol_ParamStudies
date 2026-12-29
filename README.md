@@ -24,7 +24,7 @@ to generate a 'Catalogue' directory with all input files and slurm scripts.
 
 ## SeisSol 
 
-SeisSol needs to be available on the target machine (installed at ~/SeisSol). Make binaries available in 'Catalogue/seissol_bin/'
+SeisSol needs to be available on the target machine (e.g., installed at ~/SeisSol). Make binaries available in 'Catalogue/seissol_bin/'
 
 ## Input Mesh and asagi_file
 

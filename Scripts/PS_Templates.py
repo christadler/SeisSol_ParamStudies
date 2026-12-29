@@ -17,7 +17,8 @@ class PS_Template:
 
     def __init__(self):
         self.params_csv_fn= f"{parameter_study_csv_file_dir}/{parameter_study_csv_file}"
-        self.pst_df= pd.read_csv(self.params_csv_fn)
+        # use the column "id" as index, so that .loc[id, ...] looks up the id and not the row number
+        self.pst_df= pd.read_csv(self.params_csv_fn, index_col="id")
         self.digits="04d"
         # TODO: check data for consistency
         # e.g. are all parameters available in the csv file?
@@ -104,7 +105,7 @@ class PS_Template:
                                       tp_params_endTime= tp_params_endTime
                                       ))
 
-    def __build_slurmPostprocessing_template(self):
+    def __build_slurmPostprocessing_template(self,job_list):
         #  generate one slurm file that does all the postprocessing
         with (open(f"../Inputs/Templates/{tp_postprocessing}.jinja") as f):
             slurm_tmpl = Template(f.read())
@@ -119,12 +120,13 @@ class PS_Template:
                                       tp_slurm_partition= tp_slurm_partition,
                                       tp_slurm_nodes= tp_slurm_nodes,
                                       tp_output_file_dir= tp_output_file_dir,
+                                      job_list= " ".join(f"{i:{self.digits}}" for i in job_list),
                                       postprocessing_cmd1= postprocessing_cmd1,
                                       postprocessing_cmd2= postprocessing_cmd2))
 
 
 
-    def build_all_templates(self, id):
+    def build_all_templates(self, id, job_list:
         # create a directory for the jobId in folder "Outputs"
         Path(f"../Catalogue/{id:{self.digits}}").mkdir(parents=True, exist_ok=True)
 
@@ -159,4 +161,4 @@ class PS_Template:
         # build slurm submission script
         self.__build_slurmNparameters_template(id)
         # build postprocessing slurm script
-        self.__build_slurmPostprocessing_template()
+        self.__build_slurmPostprocessing_template(job_list)

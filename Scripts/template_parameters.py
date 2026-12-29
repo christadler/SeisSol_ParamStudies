@@ -1,7 +1,6 @@
 """
     Step 0: Set basic parameters
 """
-
 slurm_modes= ("TEST", "PRODUCTION")
 slurm_mode= "PRODUCTION"
 user_names= ("IRIS", "MATHILDE")
@@ -10,7 +9,6 @@ user_name= "MATHILDE"
 """
     Step 1: Parameters & templates
 """
-
 # the csv file with all parameters and values
 # first line: "id" <parameter1_name>  <parameter2_name>  ... <parameterN_name> "run?"
 # other lines:<id> <parameter1_value> <parameter2_value> ... <parameterN_value> <True/False>
@@ -88,25 +86,23 @@ else:
 if user_name == "IRIS":
     print("Building a slurm script for Iris")
     tp_slurm_account = 'di35ban'
-    tp_slurm_email = 'iris.christadler@lmu.de'
+    tp_slurm_email = 'firstName.lastName@org.de'
     tp_output_file_dir= '/hppfs/scratch/0A/di35ban/AltoTiberina/outputs'
 elif user_name == "MATHILDE":
     print("Building a slurm script for Mathilde")
     tp_slurm_account = 'ra35zih2'
-    tp_slurm_email = 'marchandon@geophysik.uni-muenchen.de'
+    tp_slurm_email = 'firstName.lastName@org.de'
     #  ... adapt to run in SCRATCH
     tp_output_file_dir= '/hppfs/work/pn49ha/ra35zih2/AltoTiberina/outputs'
 else:
     print("No known USER")
 
 # Allow the user to specify in which order the jobs will be submitted
-# TODO: if this list is empty, it will be filled in class PS_SlurmRun with all ids
 # slurm_job_list = [ <id1>, <id2>, ... , <idN>]
 # slurm_job_list= [2, 12, 22]
-#  slurm_job_list= list(range(10))
-slurm_job_list= list(range(100))
+# Leave the list empty to run all ids from the csv file
+slurm_job_list= []
 # print(f"slurm_job_list: {slurm_job_list}")
-
 
 """
     Step 3: Data products & verification
@@ -114,12 +110,8 @@ slurm_job_list= list(range(100))
 #  will be done directly after the SeisSol run by adjusting the slurm file
 # /SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py
 # myfile='outputnew/AltoTiberina_1DLatorre_Ro070_us037_Dc04_nuc2-surface.xdmf'
-# srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP 48
 postprocessing_cmd1= 'srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP '+tp_slurm_nodes
 postprocessing_cmd2= 'seissol_output_extractor $myfile --var u1 u2 u3 --time "i-1" --add2prefix _final_displacement'
-# postprocessing_cmd1= "/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py"
-# postprocessing_cmd2= 'python ~/SeisSol/postprocessing/visualization/tools/extractDataFromUnstructuredOutput.py $myfile --Data u1 u2 u3 --time '+str(int(float(tp_params_endTime)))
-
 
 """
     Step 4: Upload to SDL

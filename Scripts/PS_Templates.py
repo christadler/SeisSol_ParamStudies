@@ -126,7 +126,7 @@ class PS_Template:
 
 
 
-    def build_all_templates(self, id, job_list:
+    def build_all_templates(self, id, job_list):
         # create a directory for the jobId in folder "Outputs"
         Path(f"../Catalogue/{id:{self.digits}}").mkdir(parents=True, exist_ok=True)
 

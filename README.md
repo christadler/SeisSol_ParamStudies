@@ -32,6 +32,12 @@ The input mesh and the asagi file are available via the Geo-INQUIRE Simulation D
 https://doi.org/10.82554/sdl-48 
 Download them to 'Catalogue/mesh/' and 'Catalogue/asagi_file' respectively.
 
+## Install seissolxdmfwriter 
+
+On the HPC system, make sure that seissolxdmfwriter is installed for the postprocessing steps. 
+```bash
+python -m pip install seissolxdmfwriter
+```
 
 # Submit Slurm jobs
 For a last double check:

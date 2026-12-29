@@ -6,13 +6,13 @@
 
 # Notification and type
 #SBATCH --mail-type=ALL
-#SBATCH --mail-user=marchandon@geophysik.uni-muenchen.de
+#SBATCH --mail-user=firstName.lastName@org.de
 
 # (Group) Account, (max) Wall clock and Queue:
 #SBATCH --account=pn49ha
-#SBATCH --time=
+#SBATCH --time=00:30:00
 #SBATCH --no-requeue
-#SBATCH --partition=
+#SBATCH --partition=test
 
 # Turn off energy aware runtime
 #SBATCH --ear=off
@@ -23,7 +23,7 @@
 #SBATCH -D ./
 
 # Number of nodes and MPI tasks per node:
-#SBATCH --nodes=
+#SBATCH --nodes=16
 #SBATCH --ntasks-per-node=1
 
 module load slurm_setup
@@ -49,9 +49,9 @@ source /etc/profile.d/modules.sh
 echo 'num_nodes:' $SLURM_JOB_NUM_NODES 'ntasks:' $SLURM_NTASKS 'cpus_per_task:' $SLURM_CPUS_PER_TASK
 ulimit -Ss 2097152
 
-cd /hppfs/work/pn49ha/ra35zih2/AltoTiberina/outputs; pwd
+cd /hppfs/scratch/0C/ra35zih2/AltoTiberina/outputs; pwd
 
-for i in {0000..0099}; do
+for i in 0000 0001 0002 0003 0004 0005 0006 0007 0008 0009 0010
 do
         echo "ID: $i"
         cd $i; pwd
@@ -59,8 +59,8 @@ do
 
 #       Step 1:
         echo "Postprocessing Step1: ComputeGroundMotionParameters"
-#       srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP 
-        srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP 48
+#       srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP 16
+        srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP 16
 
 #       Step 2:
         echo "Postprocessing Step2: Visualization"

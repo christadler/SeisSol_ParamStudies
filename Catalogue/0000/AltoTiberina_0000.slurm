@@ -6,13 +6,13 @@
 
 # Notification and type
 #SBATCH --mail-type=ALL
-#SBATCH --mail-user=marchandon@geophysik.uni-muenchen.de
+#SBATCH --mail-user=firstName.lastName@org.de
 
 # (Group) Account, (max) Wall clock and Queue:
 #SBATCH --account=pn49ha
-#SBATCH --time=
+#SBATCH --time=00:30:00
 #SBATCH --no-requeue
-#SBATCH --partition=
+#SBATCH --partition=test
 
 # Turn off energy aware runtime
 #SBATCH --ear=off
@@ -23,7 +23,7 @@
 #SBATCH -D ./
 
 # Number of nodes and MPI tasks per node:
-#SBATCH --nodes=
+#SBATCH --nodes=16
 #SBATCH --ntasks-per-node=1
 module load slurm_setup
 
@@ -52,6 +52,5 @@ ulimit -Ss 2097152
 
 # TODO: Copy file ../Outputs/job_name_job_id.par to the right directory
 # TODO: Or maybe better: set working_dir in the beginning to something useful
-mkdir -p /hppfs/work/pn49ha/ra35zih2/AltoTiberina/outputs/0000/
+mkdir -p /hppfs/scratch/0C/ra35zih2/AltoTiberina/outputs/0000/
 srun -n $SLURM_NTASKS ../seissol_bin/SeisSol_Release_dskx_4_elastic parameters.par
-#mpiexec -n $SLURM_NTASKS ../seissol_bin/SeisSol_Release_dskx_4_elastic parameters.par

@@ -2,7 +2,7 @@
     Step 0: Set basic parameters
 """
 slurm_modes= ("TEST", "PRODUCTION")
-slurm_mode= "PRODUCTION"
+slurm_mode= "TEST"
 user_names= ("IRIS", "MATHILDE")
 user_name= "MATHILDE"
 
@@ -14,7 +14,8 @@ user_name= "MATHILDE"
 # other lines:<id> <parameter1_value> <parameter2_value> ... <parameterN_value> <True/False>
 # stored in dir "../Input/"
 parameter_study_csv_file_dir= "../Inputs"
-parameter_study_csv_file= "parameter_study_list_100runs_MM.csv"
+#parameter_study_csv_file= "parameter_study_list_100runs_MM.csv"
+parameter_study_csv_file= "parameter_study_list_10runs_MM.csv"
 
 # list of all parameters from the cvs file
 # Todo: Generate tp_param_list from input_csv_file some day (all column names wo "id")

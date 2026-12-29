@@ -54,4 +54,3 @@ ulimit -Ss 2097152
 # TODO: Or maybe better: set working_dir in the beginning to something useful
 mkdir -p {{tp_output_file_dir}}/{{job_id}}/
 srun -n $SLURM_NTASKS ../seissol_bin/SeisSol_Release_dskx_4_elastic parameters.par
-#mpiexec -n $SLURM_NTASKS ../seissol_bin/SeisSol_Release_dskx_4_elastic parameters.par

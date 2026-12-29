@@ -6,13 +6,13 @@
 
 # Notification and type
 #SBATCH --mail-type=ALL
-#SBATCH --mail-user=marchandon@geophysik.uni-muenchen.de
+#SBATCH --mail-user=firstName.lastName@org.de
 
 # (Group) Account, (max) Wall clock and Queue:
 #SBATCH --account=pn49ha
-#SBATCH --time=24:00:00
+#SBATCH --time=00:30:00
 #SBATCH --no-requeue
-#SBATCH --partition=general
+#SBATCH --partition=test
 
 # Turn off energy aware runtime
 #SBATCH --ear=off
@@ -23,7 +23,7 @@
 #SBATCH -D ./
 
 # Number of nodes and MPI tasks per node:
-#SBATCH --nodes=48
+#SBATCH --nodes=16
 #SBATCH --ntasks-per-node=1
 
 module load slurm_setup
@@ -54,18 +54,17 @@ for i in "${array[@]}"
 do
         echo "ID: $i"
         cd $i
-        mkdir -p /hppfs/work/pn49ha/ra35zih2/AltoTiberina/outputs/$i/
+        mkdir -p /hppfs/scratch/0C/ra35zih2/AltoTiberina/outputs/$i/
         srun -n $SLURM_NTASKS ../seissol_bin/SeisSol_Release_dskx_4_elastic parameters.par
-        myfile=/hppfs/work/pn49ha/ra35zih2/AltoTiberina/outputs/$i/$i-surface.xdmf
+        myfile=/hppfs/scratch/0C/ra35zih2/AltoTiberina/outputs/$i/$i-surface.xdmf
         echo "Myfile: $myfile"
-        cd /hppfs/work/pn49ha/ra35zih2/AltoTiberina/outputs/$i/
+        cd /hppfs/scratch/0C/ra35zih2/AltoTiberina/outputs/$i/
 #       Step 1:
-#       srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP 48
-        srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP 48
+#       srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP 16
+        srun python -u ~/SeisSol/postprocessing/science/GroundMotionParametersMaps/ComputeGroundMotionParametersFromSurfaceOutput_Hybrid.py $myfile --MP 16
 
 #       Step 2:
 #       This will create a file named $filenameprefix_final_displacement-surface.xdmf
-#       python ~/SeisSol/postprocessing/visualization/tools/extractDataFromUnstructuredOutput.py $myfile --Data u1 u2 u3 --time 90
 #       seissol_output_extractor $myfile --var u1 u2 u3 --time "i-1" --add2prefix _final_displacement
         seissol_output_extractor $myfile --var u1 u2 u3 --time "i-1" --add2prefix _final_displacement
 
